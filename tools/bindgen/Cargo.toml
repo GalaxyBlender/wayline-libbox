@@ -1,0 +1,14 @@
+[package]
+name = "wlbox-bindgen"
+description = "Regenerates libbox-sys bindings from native/include/wlbox.h"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+bindgen.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = [".", "libbox-sys", "tools/bindgen"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# Links sing-box, which is GPL-3.0-or-later.
+license = "GPL-3.0-or-later"
+repository = "https://github.com/GalaxyBlender/wayline-libbox"
+publish = false
+
+[workspace.dependencies]
+bindgen = { version = "0.73", default-features = false, features = ["runtime", "prettyplease"] }
+cc = "1"
+libbox-sys = { path = "libbox-sys" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", default-features = false }
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+
+[package]
+name = "libbox"
+description = "Connect through sing-box proxies chosen per connection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+publish.workspace = true
+
+[dependencies]
+libbox-sys.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+
+[lints]
+workspace = true
