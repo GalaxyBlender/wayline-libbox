@@ -10,7 +10,7 @@ import (
 
 // Library is the library release. It equals the Cargo workspace version; the
 // Rust contract tests check that.
-const Library = "0.1.0"
+const Library = "0.1.1"
 
 const singBoxModule = "github.com/sagernet/sing-box"
 

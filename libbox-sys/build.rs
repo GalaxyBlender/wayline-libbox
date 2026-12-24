@@ -106,8 +106,13 @@ fn link_system_libraries(target_os: &str) {
     for library in libraries {
         println!("cargo:rustc-link-lib={library}");
     }
-    if matches!(target_os, "macos" | "ios") {
-        println!("cargo:rustc-link-lib=framework=CoreFoundation");
-        println!("cargo:rustc-link-lib=framework=Security");
+    // Go leaves its own framework flags out of an archive.
+    let frameworks: &[&str] = match target_os {
+        "macos" => &["CoreFoundation", "Foundation", "IOKit", "Network", "Security"],
+        "ios" => &["CoreFoundation", "Foundation", "Network", "Security", "UIKit"],
+        _ => &[],
+    };
+    for framework in frameworks {
+        println!("cargo:rustc-link-lib=framework={framework}");
     }
 }

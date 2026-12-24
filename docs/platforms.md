@@ -24,7 +24,8 @@ The Rust crate links these for you. Add them yourself when you link `libwlbox.a`
 | --- | --- |
 | Linux | `pthread`, `dl`, `m`, `resolv` |
 | Android | `log`, `dl`, `m` |
-| macOS, iOS | `resolv`, and the `CoreFoundation` and `Security` frameworks |
+| macOS | `resolv`, and the frameworks `CoreFoundation`, `Foundation`, `IOKit`, `Network`, and `Security` |
+| iOS | `resolv`, and the frameworks `CoreFoundation`, `Foundation`, `Network`, `Security`, and `UIKit` |
 
 ## Windows
 

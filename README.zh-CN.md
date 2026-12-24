@@ -26,7 +26,7 @@
 
 ```toml
 [dependencies]
-libbox = { git = "https://github.com/GalaxyBlender/wayline-libbox", tag = "v0.1.0" }
+libbox = { git = "https://github.com/GalaxyBlender/wayline-libbox", tag = "v0.1.1" }
 serde_json = "1"
 tokio = { version = "1", features = ["io-util", "macros", "rt-multi-thread"] }
 ```
