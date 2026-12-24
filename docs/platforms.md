@@ -6,9 +6,9 @@ The library is developed and tested on Linux x86-64. The other targets below pas
 | --- | --- | --- | --- | --- |
 | Linux x86-64 | Yes | Yes | Static and shared | Go, C, and Rust |
 | Linux arm64 | Yes | Yes | Not tested | Not tested |
-| Windows x86-64 | Yes | Yes | DLL, with MinGW | Loading and error handling, under Wine |
+| Windows x86-64 | Yes | Yes | DLL, with MinGW | Importing, and TCP over VLESS, in WayLine's tests |
 | Windows arm64 | Yes | Yes | Not tested | Not tested |
-| macOS arm64, x86-64 | Yes | Yes | Not tested | Not tested |
+| macOS arm64, x86-64 | Yes | Yes | Static | Importing, and TCP over VLESS, in WayLine's tests |
 | Android arm64, armv7, x86-64 | Yes | Yes | Not tested | Not tested |
 | iOS device, simulator | Yes | Yes | Not tested | Not tested |
 
@@ -37,7 +37,7 @@ export WLBOX_NATIVE_LIB_DIR="$PWD/.local/native/windows-amd64"
 cargo build --target x86_64-pc-windows-gnu
 ```
 
-The script also writes the import libraries `libwlbox.dll.a` for MinGW and `wlbox.lib` for MSVC. Linking with MSVC is not tested. The DLL depends only on `KERNEL32` and the Universal C Runtime.
+The script also writes the import libraries `libwlbox.dll.a` for MinGW and `wlbox.lib` for MSVC. The DLL depends only on `KERNEL32` and the Universal C Runtime.
 
 Release memory from the library with `wlbox_error_clear` and `wlbox_string_free`. Your program's own `free` may belong to another C runtime.
 
